@@ -1,0 +1,39 @@
+<% content_for :title, "Imports" %>
+
+<section class="imports">
+  <header class="page-header">
+    <h1>Imports</h1>
+    <%= link_to "Import Apple Health export", new_import_path, class: "button" %>
+  </header>
+
+  <% if @import_runs.any? %>
+    <table class="import-runs">
+      <thead>
+        <tr>
+          <th scope="col">Started</th>
+          <th scope="col">Source</th>
+          <th scope="col">How</th>
+          <th scope="col">File</th>
+          <th scope="col">Status</th>
+          <th scope="col">Imported</th>
+          <th scope="col">Skipped</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @import_runs.each do |run| %>
+          <tr id="<%= dom_id(run) %>">
+            <td><%= link_to l(run.created_at, format: :short), import_path(run) %></td>
+            <td><%= HealthData.source_label(run.source) %></td>
+            <td><%= run.origin.humanize %></td>
+            <td><%= run.filename %></td>
+            <td><%= render "status", import_run: run %></td>
+            <td><%= number_with_delimiter(run.records_imported) %></td>
+            <td><%= number_with_delimiter(run.records_skipped) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="empty">No imports yet.</p>
+  <% end %>
+</section>

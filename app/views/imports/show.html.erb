@@ -1,0 +1,51 @@
+<% content_for :title, "Import ##{@import_run.id}" %>
+
+<% if @import_run.pending? || @import_run.running? %>
+  <%# Reload until the import finishes. %>
+  <meta http-equiv="refresh" content="<%= ImportsController::REFRESH_SECONDS %>">
+<% end %>
+
+<section class="import-run">
+  <h1>Import #<%= @import_run.id %></h1>
+
+  <dl class="import-details">
+    <dt>Status</dt>
+    <dd><%= render "status", import_run: @import_run %></dd>
+
+    <dt>Source</dt>
+    <dd><%= HealthData.source_label(@import_run.source) %></dd>
+
+    <dt>How</dt>
+    <dd><%= @import_run.origin.humanize %></dd>
+
+    <% if @import_run.filename.present? %>
+      <dt>File</dt>
+      <dd><%= @import_run.filename %></dd>
+    <% end %>
+
+    <dt>Records read</dt>
+    <dd><%= number_with_delimiter(@import_run.records_seen) %></dd>
+
+    <dt>Imported</dt>
+    <dd><%= number_with_delimiter(@import_run.records_imported) %></dd>
+
+    <dt>Skipped</dt>
+    <dd><%= number_with_delimiter(@import_run.records_skipped) %></dd>
+
+    <% if @import_run.started_at %>
+      <dt>Started</dt>
+      <dd><%= l(@import_run.started_at, format: :long) %></dd>
+    <% end %>
+
+    <% if @import_run.duration %>
+      <dt>Took</dt>
+      <dd><%= distance_of_time_in_words(@import_run.duration) %></dd>
+    <% end %>
+  </dl>
+
+  <% if @import_run.failed? && @import_run.error_message.present? %>
+    <p class="flash flash-alert" role="alert"><%= @import_run.error_message %></p>
+  <% end %>
+
+  <p><%= link_to "All imports", imports_path %></p>
+</section>

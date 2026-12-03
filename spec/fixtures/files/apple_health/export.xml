@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HealthData [
+<!-- A trimmed copy of the DTD the Health app writes at the top of export.xml -->
+<!ELEMENT HealthData (ExportDate,Me,(Record|Correlation|Workout|ActivitySummary|ClinicalRecord)*)>
+<!ATTLIST HealthData
+  locale CDATA #REQUIRED
+>
+<!ELEMENT ExportDate EMPTY>
+<!ATTLIST ExportDate
+  value CDATA #REQUIRED
+>
+<!ELEMENT Record ((MetadataEntry|HeartRateVariabilityMetadataList)*)>
+<!ATTLIST Record
+  type          CDATA #REQUIRED
+  unit          CDATA #IMPLIED
+  value         CDATA #IMPLIED
+  sourceName    CDATA #REQUIRED
+  sourceVersion CDATA #IMPLIED
+  device        CDATA #IMPLIED
+  creationDate  CDATA #IMPLIED
+  startDate     CDATA #REQUIRED
+  endDate       CDATA #REQUIRED
+>
+]>
+<HealthData locale="en_US">
+ <ExportDate value="2026-11-10 09:00:00 -0500"/>
+ <Me HKCharacteristicTypeIdentifierDateOfBirth="" HKCharacteristicTypeIdentifierBiologicalSex="HKBiologicalSexNotSet"/>
+
+ <!-- Point readings: one MetricSample each (5 records) -->
+ <Record type="HKQuantityTypeIdentifierRestingHeartRate" sourceName="Test Watch" sourceVersion="11.1" unit="count/min" creationDate="2026-11-08 23:59:00 -0500" startDate="2026-11-08 00:05:00 -0500" endDate="2026-11-08 23:55:00 -0500" value="52"/>
+ <Record type="HKQuantityTypeIdentifierHeartRateVariabilitySDNN" sourceName="Test Watch" sourceVersion="11.1" unit="ms" creationDate="2026-11-08 03:10:00 -0500" startDate="2026-11-08 03:09:00 -0500" endDate="2026-11-08 03:10:00 -0500" value="41.2">
+  <HeartRateVariabilityMetadataList>
+   <InstantaneousBeatsPerMinute bpm="55" time="3:09:01.12 AM"/>
+   <InstantaneousBeatsPerMinute bpm="57" time="3:09:02.20 AM"/>
+  </HeartRateVariabilityMetadataList>
+ </Record>
+ <Record type="HKQuantityTypeIdentifierRespiratoryRate" sourceName="Test Watch" unit="count/min" startDate="2026-11-08 02:00:00 -0500" endDate="2026-11-08 02:00:00 -0500" value="14.5"/>
+ <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="Test Watch" unit="%" startDate="2026-11-08 02:30:00 -0500" endDate="2026-11-08 02:30:00 -0500" value="0.97"/>
+ <Record type="HKQuantityTypeIdentifierVO2Max" sourceName="Test Watch" unit="mL/min·kg" startDate="2026-11-08 08:00:00 -0500" endDate="2026-11-08 08:00:00 -0500" value="45.3">
+  <MetadataEntry key="HKVO2MaxTestType" value="2"/>
+ </Record>
+
+ <!-- Heart rate: averaged per hour (4 records, 2 hourly rows) -->
+ <Record type="HKQuantityTypeIdentifierHeartRate" sourceName="Test Watch" unit="count/min" startDate="2026-11-08 07:05:00 -0500" endDate="2026-11-08 07:05:00 -0500" value="60"/>
+ <Record type="HKQuantityTypeIdentifierHeartRate" sourceName="Test Watch" unit="count/min" startDate="2026-11-08 07:20:00 -0500" endDate="2026-11-08 07:20:00 -0500" value="70"/>
+ <Record type="HKQuantityTypeIdentifierHeartRate" sourceName="Test Watch" unit="count/min" startDate="2026-11-08 07:50:00 -0500" endDate="2026-11-08 07:50:00 -0500" value="80"/>
+ <Record type="HKQuantityTypeIdentifierHeartRate" sourceName="Test Watch" unit="count/min" startDate="2026-11-08 08:10:00 -0500" endDate="2026-11-08 08:10:00 -0500" value="90"/>
+
+ <!-- Steps: daily totals per device (6 records, 3 daily rows) -->
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Test Watch" unit="count" startDate="2026-11-08 08:00:00 -0500" endDate="2026-11-08 08:05:00 -0500" value="100"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Test Watch" unit="count" startDate="2026-11-08 12:00:00 -0500" endDate="2026-11-08 12:10:00 -0500" value="250"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Test Watch" unit="count" startDate="2026-11-08 18:00:00 -0500" endDate="2026-11-08 18:20:00 -0500" value="650"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Test iPhone" unit="count" startDate="2026-11-08 09:00:00 -0500" endDate="2026-11-08 09:10:00 -0500" value="400"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Test iPhone" unit="count" startDate="2026-11-08 15:00:00 -0500" endDate="2026-11-08 15:10:00 -0500" value="600"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Test Watch" unit="count" startDate="2026-11-09 08:00:00 -0500" endDate="2026-11-09 08:10:00 -0500" value="500"/>
+
+ <!-- Active energy: daily total in kcal; the kJ record is 10 kcal (3 records, 1 daily row) -->
+ <Record type="HKQuantityTypeIdentifierActiveEnergyBurned" sourceName="Test Watch" unit="kcal" startDate="2026-11-08 08:00:00 -0500" endDate="2026-11-08 08:01:00 -0500" value="10.5"/>
+ <Record type="HKQuantityTypeIdentifierActiveEnergyBurned" sourceName="Test Watch" unit="kcal" startDate="2026-11-08 09:00:00 -0500" endDate="2026-11-08 09:01:00 -0500" value="20"/>
+ <Record type="HKQuantityTypeIdentifierActiveEnergyBurned" sourceName="Test Watch" unit="kJ" startDate="2026-11-08 10:00:00 -0500" endDate="2026-11-08 10:01:00 -0500" value="41.84"/>
+
+ <!-- Sleep, Test Watch, night of Oct 31 (7 segments): deep 60, REM 90, core 260, awake 20 -->
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Test Watch" startDate="2026-11-07 22:50:00 -0500" endDate="2026-11-07 23:00:00 -0500" value="HKCategoryValueSleepAnalysisAwake"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Test Watch" startDate="2026-11-07 23:00:00 -0500" endDate="2026-11-08 00:30:00 -0500" value="HKCategoryValueSleepAnalysisAsleepCore"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Test Watch" startDate="2026-11-08 00:30:00 -0500" endDate="2026-11-08 01:30:00 -0500" value="HKCategoryValueSleepAnalysisAsleepDeep"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Test Watch" startDate="2026-11-08 01:30:00 -0500" endDate="2026-11-08 02:00:00 -0500" value="HKCategoryValueSleepAnalysisAsleepREM"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Test Watch" startDate="2026-11-08 02:00:00 -0500" endDate="2026-11-08 02:10:00 -0500" value="HKCategoryValueSleepAnalysisAwake"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Test Watch" startDate="2026-11-08 02:10:00 -0500" endDate="2026-11-08 05:00:00 -0500" value="HKCategoryValueSleepAnalysisAsleepCore"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Test Watch" startDate="2026-11-08 05:00:00 -0500" endDate="2026-11-08 06:00:00 -0500" value="HKCategoryValueSleepAnalysisAsleepREM"/>
+ <!-- Sleep, Test Watch, afternoon nap (1 segment) -->
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Test Watch" startDate="2026-11-08 14:00:00 -0500" endDate="2026-11-08 14:40:00 -0500" value="HKCategoryValueSleepAnalysisAsleepUnspecified"/>
+ <!-- Sleep, Test iPhone, in bed for the same night: its own session (1 segment) -->
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Test iPhone" startDate="2026-11-07 22:30:00 -0500" endDate="2026-11-08 06:15:00 -0500" value="HKCategoryValueSleepAnalysisInBed"/>
+
+ <!-- Skipped: types Health Compare does not track (2 records) -->
+ <Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Test Scale" unit="lb" startDate="2026-11-08 07:00:00 -0500" endDate="2026-11-08 07:00:00 -0500" value="172.4"/>
+ <Record type="HKCategoryTypeIdentifierMindfulSession" sourceName="Test Watch" startDate="2026-11-08 12:00:00 -0500" endDate="2026-11-08 12:05:00 -0500"/>
+
+ <!-- Older than SINCE=2026-01-01 in the since: specs (1 record) -->
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Test Watch" unit="count" startDate="2025-12-31 10:00:00 -0500" endDate="2025-12-31 10:10:00 -0500" value="777"/>
+
+ <!-- Workouts (3) -->
+ <!-- Pre-iOS 16 format: totals as attributes -->
+ <Workout workoutActivityType="HKWorkoutActivityTypeRunning" duration="30" durationUnit="min" totalDistance="5" totalDistanceUnit="km" totalEnergyBurned="300" totalEnergyBurnedUnit="kcal" sourceName="Test Watch" sourceVersion="9.0" startDate="2026-11-08 07:00:00 -0500" endDate="2026-11-08 07:30:00 -0500">
+  <MetadataEntry key="HKIndoorWorkout" value="0"/>
+  <WorkoutEvent type="HKWorkoutEventTypeSegment" date="2026-11-08 07:00:00 -0500" duration="10" durationUnit="min"/>
+ </Workout>
+ <!-- iOS 16+ format: totals in WorkoutStatistics children -->
+ <Workout workoutActivityType="HKWorkoutActivityTypeCycling" duration="60" durationUnit="min" sourceName="Test Watch" sourceVersion="11.1" startDate="2026-11-09 17:00:00 -0500" endDate="2026-11-09 18:00:00 -0500">
+  <MetadataEntry key="HKIndoorWorkout" value="0"/>
+  <WorkoutStatistics type="HKQuantityTypeIdentifierActiveEnergyBurned" startDate="2026-11-09 17:00:00 -0500" endDate="2026-11-09 18:00:00 -0500" sum="2092" unit="kJ"/>
+  <WorkoutStatistics type="HKQuantityTypeIdentifierBasalEnergyBurned" startDate="2026-11-09 17:00:00 -0500" endDate="2026-11-09 18:00:00 -0500" sum="80" unit="kcal"/>
+  <WorkoutStatistics type="HKQuantityTypeIdentifierDistanceCycling" startDate="2026-11-09 17:00:00 -0500" endDate="2026-11-09 18:00:00 -0500" sum="12.5" unit="mi"/>
+  <WorkoutStatistics type="HKQuantityTypeIdentifierHeartRate" startDate="2026-11-09 17:00:00 -0500" endDate="2026-11-09 18:00:00 -0500" average="141.5" minimum="95" maximum="168" unit="count/min"/>
+  <WorkoutRoute sourceName="Test Watch" startDate="2026-11-09 17:00:00 -0500" endDate="2026-11-09 18:00:00 -0500">
+   <FileReference path="/workout-routes/route_2026-11-09_6.00pm.gpx"/>
+  </WorkoutRoute>
+ </Workout>
+ <!-- Self-closing, no totals at all -->
+ <Workout workoutActivityType="HKWorkoutActivityTypeHighIntensityIntervalTraining" duration="20" durationUnit="min" sourceName="Test Watch" startDate="2026-11-09 06:30:00 -0500" endDate="2026-11-09 06:50:00 -0500"/>
+
+ <ActivitySummary dateComponents="2026-11-08" activeEnergyBurned="40.5" activeEnergyBurnedGoal="500" activeEnergyBurnedUnit="Cal"/>
+</HealthData>

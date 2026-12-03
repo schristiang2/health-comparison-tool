@@ -1,0 +1,32 @@
+<% content_for :title, "Import Apple Health export" %>
+
+<section class="import-new">
+  <h1>Import an Apple Health export</h1>
+
+  <p>
+    On your iPhone, open Health, tap your profile picture, then
+    <strong>Export All Health Data</strong>. Upload the <code>export.zip</code> it makes,
+    or the <code>export.xml</code> inside it.
+  </p>
+
+  <%= form_with url: imports_path, scope: :import_run, multipart: true, class: "import-form" do |form| %>
+    <% if @error %>
+      <p class="flash flash-alert" role="alert"><%= @error %></p>
+    <% end %>
+
+    <p>
+      <%= form.label :file, "Export file (.zip or .xml)" %>
+      <%= form.file_field :file, accept: ".zip,.xml,application/zip,application/xml,text/xml", required: true %>
+    </p>
+
+    <p><%= form.submit "Import" %></p>
+  <% end %>
+
+  <p class="hint">
+    Large exports can also be copied into the drop folder
+    (<code><%= Rails.configuration.x.apple_health_drop_dir %></code>) or imported from a terminal with
+    <code>bin/rails "health:import[path/to/export.zip]"</code>.
+  </p>
+
+  <p><%= link_to "Back to imports", imports_path %></p>
+</section>
