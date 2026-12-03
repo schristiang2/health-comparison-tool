@@ -1,4 +1,4 @@
-# Health Compare
+# Health Comparison Tool
 
 [![CI](https://github.com/schristiang2/health-comparison-tool/actions/workflows/ci.yml/badge.svg)](https://github.com/schristiang2/health-comparison-tool/actions/workflows/ci.yml)
 

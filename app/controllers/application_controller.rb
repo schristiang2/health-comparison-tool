@@ -10,7 +10,7 @@ class ApplicationController < ActionController::Base
   def authenticate
     return if Rails.env.test? && !ENV["REQUIRE_AUTH_IN_TEST"]
 
-    authenticate_or_request_with_http_basic("Health Compare") do |username, password|
+    authenticate_or_request_with_http_basic("Health Comparison Tool") do |username, password|
       expected_password = ENV["APP_PASSWORD"].to_s
       next false if expected_password.empty?
 

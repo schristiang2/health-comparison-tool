@@ -5,7 +5,7 @@ module GoogleHealth
     # aggregates with dailyRollUp rather than as raw points.
     #
     # Heart rate: the raw `heart-rate` stream has 1-second resolution (tens of
-    # thousands of points a day), so Health Compare stores the daily average
+    # thousands of points a day), so Health Comparison Tool stores the daily average
     # as `heart_rate`, with that day's min and max in metadata. That keeps it
     # comparable with the other sources' daily views.
     #

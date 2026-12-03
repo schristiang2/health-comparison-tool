@@ -1,5 +1,5 @@
 module GoogleHealth
-  # The read-only scopes Health Compare asks for. Every Google Health scope is
+  # The read-only scopes Health Comparison Tool asks for. Every Google Health scope is
   # "Restricted": a published app needs Google's security review, while a
   # personal app can run in testing mode with the developer's own account
   # (refresh tokens then expire after 7 days).

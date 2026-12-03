@@ -1,5 +1,5 @@
 module GoogleHealth
-  # Pulls everything new from the Google Health API into Health Compare.
+  # Pulls everything new from the Google Health API into Health Comparison Tool.
   #
   #   GoogleHealth::Sync.call(Connection.for(:google_health)) # => ImportRun
   #
