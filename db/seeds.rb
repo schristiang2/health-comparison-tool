@@ -24,6 +24,9 @@ class DemoHealthData
   # Chance a source has no data for a given day.
   MISSING = { "apple_health" => 0.06, "whoop" => 0.04, "google_health" => 0.07 }.freeze
 
+  # external_user_id of the demo connections; demo:clear deletes rows with it.
+  DEMO_USER_ID = "demo-user".freeze
+
   DEVICES = { "apple_health" => "Apple Watch Series 10", "whoop" => "WHOOP 5.0", "google_health" => "Fitbit Charge 6" }.freeze
 
   # Long walks on Saturdays, lazy Sundays (keyed by Date#wday).
@@ -42,7 +45,7 @@ class DemoHealthData
       HealthData::Recorder.open(source:) { |recorder| days.each { |day| record_day(recorder, source, day) } }
     end
     seed_import_runs
-    seed_whoop_connection
+    seed_connections
     days.size
   end
 
@@ -169,20 +172,29 @@ class DemoHealthData
       { source: "whoop", origin: "api_sync", filename: nil, status: "succeeded",
         started_at: now - 40.minutes, records_seen: 112, records_imported: 112 },
       { source: "google_health", origin: "api_sync", filename: nil, status: "succeeded",
-        started_at: now - 1.day, records_seen: 96, records_imported: 94, records_skipped: 2 }
+        started_at: now - 55.minutes, records_seen: 96, records_imported: 94, records_skipped: 2 }
     ].each do |attrs|
       run = ImportRun.find_or_initialize_by(attrs.slice(:source, :origin, :filename))
       run.update!(attrs.merge(finished_at: attrs[:started_at] + 45.seconds))
     end
   end
 
-  # A WHOOP connection so the Sources page shows a connected state. The tokens
-  # are placeholders; syncing with them will fail with an auth error.
-  def seed_whoop_connection
-    connection = Connection.find_or_initialize_by(provider: "whoop")
+  # Demo OAuth connections so the Sources page shows WHOOP and Fitbit as
+  # connected. The tokens are placeholders; syncing with them fails with an
+  # auth error. A real connection for a provider is never overwritten.
+  def seed_connections
+    whoop_scopes = "read:recovery read:sleep read:cycles read:workout"
+    seed_connection("whoop", scopes: whoop_scopes, last_synced_at: 40.minutes.ago)
+    seed_connection("google_health", scopes: GoogleHealth::Scopes::REQUESTED.join(" "), last_synced_at: 55.minutes.ago)
+  end
+
+  def seed_connection(provider, scopes:, last_synced_at:)
+    connection = Connection.find_or_initialize_by(provider:)
+    return if connection.persisted? && connection.external_user_id != DEMO_USER_ID
+
     connection.assign_attributes(
-      external_user_id: "demo-user", status: "connected", scopes: "read:recovery read:sleep read:cycles read:workout",
-      last_synced_at: 40.minutes.ago, last_error: nil, expires_at: 1.hour.from_now
+      external_user_id: DEMO_USER_ID, status: "connected", scopes:,
+      last_synced_at:, last_error: nil, expires_at: 1.hour.from_now
     )
 
     begin
