@@ -1,0 +1,19 @@
+{
+  "dataPoints": [
+    {
+      "dailyRestingHeartRate": {
+        "date": { "year": 2026, "month": 11, "day": 30 },
+        "dailyRestingHeartRateMetadata": { "calculationMethod": "WITH_SLEEP" },
+        "beatsPerMinute": "54"
+      }
+    },
+    {
+      "dailyRestingHeartRate": {
+        "date": { "year": 2026, "month": 11, "day": 29 },
+        "dailyRestingHeartRateMetadata": { "calculationMethod": "WITH_SLEEP" },
+        "beatsPerMinute": "56"
+      }
+    }
+  ],
+  "nextPageToken": ""
+}

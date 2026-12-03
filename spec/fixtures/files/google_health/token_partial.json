@@ -1,0 +1,8 @@
+{
+  "access_token": "ya29.partial-access-token",
+  "expires_in": 3599,
+  "refresh_token": "1//partial-refresh-token",
+  "refresh_token_expires_in": 604799,
+  "scope": "https://www.googleapis.com/auth/googlehealth.sleep.readonly",
+  "token_type": "Bearer"
+}

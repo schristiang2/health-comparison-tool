@@ -1,0 +1,19 @@
+{
+  "dataPoints": [
+    {
+      "dailyHeartRateVariability": {
+        "date": { "year": 2026, "month": 11, "day": 30 },
+        "averageHeartRateVariabilityMilliseconds": 42.7,
+        "nonRemHeartRateBeatsPerMinute": "55",
+        "entropy": 2.91,
+        "deepSleepRootMeanSquareOfSuccessiveDifferencesMilliseconds": 48.2
+      }
+    },
+    {
+      "dailyHeartRateVariability": {
+        "date": { "year": 2026, "month": 11, "day": 29 },
+        "nonRemHeartRateBeatsPerMinute": "57"
+      }
+    }
+  ]
+}

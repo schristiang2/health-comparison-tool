@@ -1,0 +1,6 @@
+{
+  "access_token": "ya29.no-scopes-access-token",
+  "expires_in": 3599,
+  "scope": "openid",
+  "token_type": "Bearer"
+}

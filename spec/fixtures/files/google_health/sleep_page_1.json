@@ -1,0 +1,41 @@
+{
+  "dataPoints": [
+    {
+      "dataPointName": "users/me/dataTypes/sleep/dataPoints/sleep-night-1130",
+      "sleep": {
+        "interval": {
+          "startTime": "2026-11-30T04:00:00Z",
+          "startUtcOffset": "-18000s",
+          "endTime": "2026-11-30T12:00:00Z",
+          "endUtcOffset": "-18000s"
+        },
+        "type": "STAGES",
+        "stages": [
+          { "startTime": "2026-11-30T04:00:00Z", "startUtcOffset": "-18000s", "endTime": "2026-11-30T04:20:00Z", "endUtcOffset": "-18000s", "type": "AWAKE" },
+          { "startTime": "2026-11-30T04:20:00Z", "startUtcOffset": "-18000s", "endTime": "2026-11-30T12:00:00Z", "endUtcOffset": "-18000s", "type": "LIGHT" }
+        ],
+        "metadata": {
+          "stagesStatus": "SUCCEEDED",
+          "processed": true,
+          "nap": false,
+          "manuallyEdited": false,
+          "mainSleep": true
+        },
+        "summary": {
+          "minutesInSleepPeriod": "480",
+          "minutesAfterWakeUp": "0",
+          "minutesToFallAsleep": "0",
+          "minutesAsleep": "432",
+          "minutesAwake": "48",
+          "stagesSummary": [
+            { "type": "AWAKE", "minutes": "48", "count": "14" },
+            { "type": "LIGHT", "minutes": "236", "count": "22" },
+            { "type": "DEEP", "minutes": "88", "count": "5" },
+            { "type": "REM", "minutes": "108", "count": "6" }
+          ]
+        }
+      }
+    }
+  ],
+  "nextPageToken": "sleep-page-2"
+}
