@@ -1,0 +1,10 @@
+{
+  "dataPoints": [
+    {
+      "dailyRespiratoryRate": {
+        "date": { "year": 2026, "month": 11, "day": 30 },
+        "breathsPerMinute": 14.6
+      }
+    }
+  ]
+}

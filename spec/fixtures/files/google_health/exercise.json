@@ -1,0 +1,50 @@
+{
+  "dataPoints": [
+    {
+      "dataPointName": "users/me/dataTypes/exercise/dataPoints/run-1129",
+      "exercise": {
+        "interval": {
+          "startTime": "2026-11-29T16:20:00Z",
+          "startUtcOffset": "-18000s",
+          "endTime": "2026-11-29T16:50:00Z",
+          "endUtcOffset": "-18000s"
+        },
+        "exerciseType": "RUNNING",
+        "metricsSummary": {
+          "caloriesKcal": 345.6,
+          "distanceMillimeters": 5012340,
+          "steps": "4920",
+          "averagePaceSecondsPerMeter": 0.359,
+          "averageHeartRateBeatsPerMinute": "152",
+          "elevationGainMillimeters": 23000,
+          "activeZoneMinutes": "38"
+        },
+        "exerciseMetadata": { "hasGps": true },
+        "displayName": "Run",
+        "activeDuration": "1800s",
+        "exerciseEvents": [
+          { "eventTime": "2026-11-29T16:20:00Z", "eventUtcOffset": "-18000s", "exerciseEventType": "START" },
+          { "eventTime": "2026-11-29T16:50:00Z", "eventUtcOffset": "-18000s", "exerciseEventType": "STOP" }
+        ]
+      }
+    },
+    {
+      "dataPointName": "users/me/dataTypes/exercise/dataPoints/lift-1130",
+      "exercise": {
+        "interval": {
+          "startTime": "2026-11-30T23:00:00Z",
+          "startUtcOffset": "-18000s",
+          "endTime": "2026-11-30T23:45:00Z",
+          "endUtcOffset": "-18000s"
+        },
+        "exerciseType": "STRENGTH_TRAINING",
+        "metricsSummary": {
+          "caloriesKcal": 210,
+          "averageHeartRateBeatsPerMinute": "118"
+        },
+        "displayName": "Strength training",
+        "activeDuration": "2700s"
+      }
+    }
+  ]
+}

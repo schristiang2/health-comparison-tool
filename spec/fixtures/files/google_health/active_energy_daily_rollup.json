@@ -1,0 +1,5 @@
+{
+  "rollupDataPoints": [
+    { "civilStartTime": { "date": { "year": 2026, "month": 11, "day": 30 }, "time": { "hours": 0, "minutes": 0, "seconds": 0, "nanos": 0 } }, "civilEndTime": { "date": { "year": 2026, "month": 12, "day": 1 }, "time": { "hours": 0, "minutes": 0, "seconds": 0, "nanos": 0 } }, "activeEnergyBurned": { "kcalSum": 612.5 } }
+  ]
+}
