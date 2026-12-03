@@ -9,6 +9,8 @@ gem "importmap-rails"
 gem "turbo-rails"
 gem "stimulus-rails"
 gem "bootsnap", require: false
+# json 3.x drops options Active Support 8.0 still passes (quirks_mode).
+gem "json", "~> 2.10"
 gem "tzinfo-data", platforms: %i[windows jruby]
 
 # Background jobs and scheduling
