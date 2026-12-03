@@ -1,6 +1,6 @@
 # Health Compare
 
-[![CI](https://github.com/schristiang2/REPO_NAME/actions/workflows/ci.yml/badge.svg)](https://github.com/schristiang2/REPO_NAME/actions/workflows/ci.yml)
+[![CI](https://github.com/schristiang2/health-comparison-tool/actions/workflows/ci.yml/badge.svg)](https://github.com/schristiang2/health-comparison-tool/actions/workflows/ci.yml)
 
 A Rails 8 app that puts the same body metrics from three wearables side by side, **Apple Health, WHOOP and Fitbit**, and measures how closely they agree.
 
