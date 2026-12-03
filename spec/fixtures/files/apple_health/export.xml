@@ -72,7 +72,7 @@
  <!-- Sleep, Test iPhone, in bed for the same night: its own session (1 segment) -->
  <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Test iPhone" startDate="2026-11-07 22:30:00 -0500" endDate="2026-11-08 06:15:00 -0500" value="HKCategoryValueSleepAnalysisInBed"/>
 
- <!-- Skipped: types Health Compare does not track (2 records) -->
+ <!-- Skipped: types Health Comparison Tool does not track (2 records) -->
  <Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Test Scale" unit="lb" startDate="2026-11-08 07:00:00 -0500" endDate="2026-11-08 07:00:00 -0500" value="172.4"/>
  <Record type="HKCategoryTypeIdentifierMindfulSession" sourceName="Test Watch" startDate="2026-11-08 12:00:00 -0500" endDate="2026-11-08 12:05:00 -0500"/>
 

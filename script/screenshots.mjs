@@ -1,4 +1,4 @@
-// Captures README screenshots of a running Health Compare instance.
+// Captures README screenshots of a running Health Comparison Tool instance.
 //
 //   BASE_URL=http://localhost:3000 APP_USERNAME=admin APP_PASSWORD=secret \
 //     node script/screenshots.mjs
