@@ -1,0 +1,7 @@
+{
+  "rollupDataPoints": [
+    { "civilStartTime": { "date": { "year": 2026, "month": 11, "day": 29 }, "time": { "hours": 0, "minutes": 0, "seconds": 0, "nanos": 0 } }, "civilEndTime": { "date": { "year": 2026, "month": 11, "day": 30 }, "time": { "hours": 0, "minutes": 0, "seconds": 0, "nanos": 0 } }, "steps": { "countSum": "8430" } },
+    { "civilStartTime": { "date": { "year": 2026, "month": 11, "day": 30 }, "time": { "hours": 0, "minutes": 0, "seconds": 0, "nanos": 0 } }, "civilEndTime": { "date": { "year": 2026, "month": 12, "day": 1 }, "time": { "hours": 0, "minutes": 0, "seconds": 0, "nanos": 0 } }, "steps": { "countSum": "11245" } },
+    { "civilStartTime": { "date": { "year": 2026, "month": 12, "day": 1 }, "time": { "hours": 0, "minutes": 0, "seconds": 0, "nanos": 0 } }, "civilEndTime": { "date": { "year": 2026, "month": 12, "day": 2 }, "time": { "hours": 0, "minutes": 0, "seconds": 0, "nanos": 0 } } }
+  ]
+}

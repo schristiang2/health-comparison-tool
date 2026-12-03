@@ -1,0 +1,34 @@
+{
+  "dataPoints": [
+    {
+      "dataPointName": "users/me/dataTypes/sleep/dataPoints/sleep-nap-1130",
+      "sleep": {
+        "interval": {
+          "startTime": "2026-11-30T19:00:00Z",
+          "startUtcOffset": "-18000s",
+          "endTime": "2026-11-30T19:45:00Z",
+          "endUtcOffset": "-18000s"
+        },
+        "type": "CLASSIC",
+        "stages": [
+          { "startTime": "2026-11-30T19:00:00Z", "startUtcOffset": "-18000s", "endTime": "2026-11-30T19:05:00Z", "endUtcOffset": "-18000s", "type": "AWAKE" },
+          { "startTime": "2026-11-30T19:05:00Z", "startUtcOffset": "-18000s", "endTime": "2026-11-30T19:40:00Z", "endUtcOffset": "-18000s", "type": "ASLEEP" },
+          { "startTime": "2026-11-30T19:40:00Z", "startUtcOffset": "-18000s", "endTime": "2026-11-30T19:45:00Z", "endUtcOffset": "-18000s", "type": "AWAKE" }
+        ],
+        "metadata": {
+          "stagesStatus": "REJECTED_NAP",
+          "processed": true,
+          "nap": true,
+          "manuallyEdited": false,
+          "mainSleep": false
+        },
+        "summary": {
+          "minutesInSleepPeriod": "45",
+          "minutesAsleep": "35",
+          "minutesAwake": "10"
+        }
+      }
+    }
+  ],
+  "nextPageToken": ""
+}
