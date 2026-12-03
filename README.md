@@ -57,7 +57,7 @@ export.zip ─► AppleHealth::Importer ───┤
 
 ## Running it
 
-Requirements: Ruby 3.3, PostgreSQL 16, Redis 7.
+Requirements: Ruby 3.4, PostgreSQL 16, Redis 7.
 
 ```bash
 cp .env.example .env        # add API credentials (see below)
@@ -96,4 +96,4 @@ The specs cover every source mapping and its unit conversions, OAuth flows and s
 
 ## Stack
 
-Rails 8 · Ruby 3.3 · PostgreSQL 16 (JSONB) · Sidekiq + sidekiq-cron · Redis · Hotwire (Turbo, Stimulus) · importmap · Chart.js · Faraday · Nokogiri · Active Storage · Active Record encryption · RSpec · WebMock · FactoryBot · RuboCop · Brakeman · Docker · GitHub Actions
+Rails 8 · Ruby 3.4 · PostgreSQL 16 (JSONB) · Sidekiq + sidekiq-cron · Redis · Hotwire (Turbo, Stimulus) · importmap · Chart.js · Faraday · Nokogiri · Active Storage · Active Record encryption · RSpec · WebMock · FactoryBot · RuboCop · Brakeman · Docker · GitHub Actions

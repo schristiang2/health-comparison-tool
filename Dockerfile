@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # One image runs both the web server and the Sidekiq worker (see docker-compose.yml).
 
-ARG RUBY_VERSION=3.3.6
+ARG RUBY_VERSION=3.4
 FROM ruby:$RUBY_VERSION-slim AS base
 
 WORKDIR /rails
