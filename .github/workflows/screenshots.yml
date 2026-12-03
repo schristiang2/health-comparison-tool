@@ -1,0 +1,130 @@
+name: Screenshots
+
+# Regenerates the README screenshots from demo data (db/seeds.rb).
+#
+# Loop safety: the commit this workflow pushes only touches docs/screenshots/,
+# which is outside the paths below, and its message carries [skip ci]. Pushes
+# made with GITHUB_TOKEN don't trigger workflows anyway.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "db/seeds.rb"
+      - "script/screenshots.mjs"
+      - ".github/workflows/screenshots.yml"
+      - "!docs/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PLAYWRIGHT_VERSION: "1.65.2"
+
+jobs:
+  capture:
+    name: Capture screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # Development mode: importmap and Propshaft serve assets without a
+      # precompile step, and development.rb supplies throwaway encryption keys.
+      RAILS_ENV: development
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      REDIS_URL: redis://localhost:6379/0
+      APP_BASE_URL: http://localhost:3000
+      APP_USERNAME: screenshots
+      APP_PASSWORD: screenshots-throwaway-password
+      # Matches the app default, so "today" and the browser agree.
+      APP_TIME_ZONE: Eastern Time (US & Canada)
+      TZ: America/New_York
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Prepare database and load demo data
+        run: bin/rails db:prepare db:seed
+
+      - name: Start the app
+        run: |
+          mkdir -p tmp
+          nohup bin/rails server -p 3000 > tmp/server.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/up)" = "200" ]; then
+              echo "App is up after ${attempt} attempt(s)"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::The app did not answer /up with 200 within 120 seconds"
+          cat tmp/server.log
+          exit 1
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock "playwright@${PLAYWRIGHT_VERSION}"
+          npx playwright install --with-deps chromium
+
+      - name: Capture screenshots
+        env:
+          BASE_URL: http://localhost:3000
+          OUTPUT_DIR: docs/screenshots
+        run: node script/screenshots.mjs
+
+      - name: Server log
+        if: always()
+        run: tail -n 300 tmp/server.log || true
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: docs/screenshots/*.png
+          if-no-files-found: warn
+
+      - name: Commit updated screenshots
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git add docs/screenshots/*.png
+          if git diff --cached --quiet; then
+            echo "Screenshots unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update README screenshots [skip ci]"
+          # main may have moved while this ran; only docs/screenshots changed here.
+          git pull --rebase origin main
+          git push origin HEAD:main
