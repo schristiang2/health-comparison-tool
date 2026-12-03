@@ -7,7 +7,7 @@ module ConnectionsHelper
   }.freeze
 
   # Provided by the Apple Health importer feature.
-  APPLE_HEALTH_IMPORT_COMMAND = 'bin/rails "apple_health:import[path/to/export.zip]"'.freeze
+  APPLE_HEALTH_IMPORT_COMMAND = 'bin/rails "health:import[path/to/export.zip]"'.freeze
 
   # Routes owned by the WHOOP and Google Health features, per provider.
   def connection_paths(provider)
