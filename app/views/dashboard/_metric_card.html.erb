@@ -1,0 +1,30 @@
+<%# locals: (report:) %>
+<% entry = report.entry %>
+<article class="card metric-card" id="card-<%= report.key %>">
+  <header class="card-header">
+    <h2><%= link_to report.label, comparison_path(report.key, range: (report.period.days unless report.period.default?)) %></h2>
+    <span class="unit"><%= entry.sleep? ? "per night" : metric_unit_label(entry) %></span>
+  </header>
+
+  <% if report.empty? %>
+    <p class="muted card-empty">No data in the last <%= report.period.days %> days.</p>
+  <% else %>
+    <dl class="latest-values">
+      <% report.series.each do |series| %>
+        <div class="latest-value">
+          <dt><%= source_tag series.source, label: entry.series_label(series) %></dt>
+          <dd>
+            <strong><%= format_metric_value(series.latest_value, entry) %></strong>
+            <span class="muted"><%= series.latest_date == Time.zone.today ? "today" : series.latest_date.strftime("%b %-d") %></span>
+          </dd>
+        </div>
+      <% end %>
+    </dl>
+
+    <%= render "shared/chart", report:, compact: true %>
+  <% end %>
+
+  <footer class="card-footer">
+    <%= link_to "Compare sources →", comparison_path(report.key, range: (report.period.days unless report.period.default?)) %>
+  </footer>
+</article>

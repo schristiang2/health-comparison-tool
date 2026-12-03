@@ -1,0 +1,48 @@
+<%# locals: (last_run:, recent_runs:, drop_dir:) %>
+<article class="card source-card source-card-apple-health" id="source-apple_health">
+  <header class="card-header">
+    <h2><%= source_tag "apple_health" %></h2>
+    <% if last_run %>
+      <%= import_run_status_badge(last_run) %>
+    <% else %>
+      <span class="badge badge-not-connected">No imports yet</span>
+    <% end %>
+  </header>
+
+  <dl class="facts">
+    <div>
+      <dt>Last import</dt>
+      <dd>
+        <% if last_run %>
+          <%= time_ago_tag(last_run.finished_at || last_run.created_at) %>
+          <% if last_run.filename %><span class="muted">· <%= last_run.filename %></span><% end %>
+        <% else %>
+          <span class="muted">never</span>
+        <% end %>
+      </dd>
+    </div>
+    <% if last_run&.error_message.present? %>
+      <div class="fact-error"><dt>Last error</dt><dd><%= last_run.error_message %></dd></div>
+    <% end %>
+  </dl>
+
+  <p>
+    On your iPhone, open Health → your profile → <em>Export All Health Data</em>, then
+    upload the <code>export.zip</code> here or drop it in the folder below.
+  </p>
+
+  <div class="actions">
+    <%= link_to "Upload an export", new_import_path, class: "button" %>
+    <%= link_to "Import history", imports_path, class: "button button-secondary" %>
+  </div>
+
+  <details class="howto">
+    <summary>Import from a folder or the command line</summary>
+    <p>Files placed here are picked up every five minutes by the background worker:</p>
+    <pre><code><%= drop_dir %></code></pre>
+    <p>Or import a file directly:</p>
+    <pre><code><%= apple_health_import_command %></code></pre>
+  </details>
+
+  <%= render "connections/recent_runs", runs: recent_runs %>
+</article>

@@ -1,0 +1,8 @@
+<%# locals: (period:) %>
+<nav class="range-picker" aria-label="Date range">
+  <% Comparisons::Period::PRESETS.each do |days| %>
+    <%= link_to "#{days} days", url_for(range: days),
+          class: "range-option",
+          aria: { current: ("true" if period.days == days) } %>
+  <% end %>
+</nav>

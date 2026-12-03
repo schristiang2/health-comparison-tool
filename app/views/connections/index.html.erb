@@ -1,0 +1,22 @@
+<% content_for :title, "Sources · Health Compare" %>
+
+<header class="page-header">
+  <div>
+    <h1>Sources</h1>
+    <p class="lede">Where the data comes from. WHOOP and Fitbit sync through their APIs every hour; Apple Health has no API, so it arrives as an export file.</p>
+  </div>
+</header>
+
+<div class="source-grid">
+  <%= render "connections/apple_health_card",
+        last_run: @recent_runs["apple_health"].first,
+        recent_runs: @recent_runs["apple_health"],
+        drop_dir: @apple_health_drop_dir %>
+
+  <% Connection::PROVIDERS.each do |provider| %>
+    <%= render "connections/api_source_card",
+          provider:,
+          connection: @connections[provider],
+          recent_runs: @recent_runs[provider] %>
+  <% end %>
+</div>

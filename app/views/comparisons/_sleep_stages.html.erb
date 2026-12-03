@@ -1,0 +1,29 @@
+<%# locals: (report:) %>
+<section class="card" aria-labelledby="stages-heading">
+  <h2 id="stages-heading">Average night by stage</h2>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Source</th>
+          <th scope="col" class="num">Asleep</th>
+          <th scope="col" class="num">Deep</th>
+          <th scope="col" class="num">REM</th>
+          <th scope="col" class="num">Light / core</th>
+          <th scope="col" class="num">Awake</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% report.sleep_stage_averages.each do |source, averages| %>
+          <tr>
+            <th scope="row"><%= source_tag source %></th>
+            <% %i[asleep deep rem light awake].each do |stage| %>
+              <td class="num"><%= format_minutes(averages[stage]) %></td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">Stages a source does not report are shown as —.</p>
+</section>

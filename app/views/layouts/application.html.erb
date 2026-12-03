@@ -12,11 +12,13 @@
 
   <body>
     <header class="site-header">
-      <%= link_to "Health Compare", root_path, class: "brand" %>
-      <nav>
-        <%= link_to "Dashboard", root_path %>
-        <%= link_to "Imports", imports_path %>
-        <%= link_to "Sources", connections_path %>
+      <%= link_to root_path, class: "brand" do %>
+        <span class="brand-mark" aria-hidden="true"></span>Health Compare
+      <% end %>
+      <nav aria-label="Main">
+        <%= nav_link_to "Dashboard", root_path %>
+        <%= nav_link_to "Imports", imports_path, active: controller_name == "imports" %>
+        <%= nav_link_to "Sources", connections_path %>
       </nav>
     </header>
 
@@ -26,5 +28,9 @@
       <% end %>
       <%= yield %>
     </main>
+
+    <footer class="site-footer container">
+      Days are calendar days in <%= Time.zone.name %>. Personal data, single user.
+    </footer>
   </body>
 </html>

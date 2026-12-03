@@ -1,0 +1,49 @@
+<% entry = @report.entry %>
+<% content_for :title, "#{@report.label} · Health Compare" %>
+
+<header class="page-header">
+  <div>
+    <p class="breadcrumb"><%= link_to "← Dashboard", root_path(range: (@period.days unless @period.default?)) %></p>
+    <h1><%= @report.label %></h1>
+    <p class="lede">
+      <%= entry.sleep? ? "Minutes asleep per night" : "Daily values" %>
+      from each source over the last <%= @period.days %> days<%= ", in #{metric_unit_label(entry)}" if metric_unit_label(entry).present? && !entry.sleep? %>.
+    </p>
+  </div>
+  <%= render "shared/range_picker", period: @period %>
+</header>
+
+<% if entry.note %>
+  <aside class="note" aria-label="About this metric">
+    <p><%= entry.note %></p>
+  </aside>
+<% end %>
+
+<% if @report.empty? %>
+  <%= render "shared/empty_state",
+        title: "No #{@report.label.downcase} data in the last #{@period.days} days",
+        message: "Try a longer range, or bring in data from another source." %>
+<% else %>
+  <section class="card">
+    <%= render "shared/source_legend", sources: @report.series.map(&:source).uniq %>
+    <%= render "shared/chart", report: @report %>
+  </section>
+
+  <%= render "comparisons/agreement", report: @report %>
+
+  <% if entry.sleep? %>
+    <%= render "comparisons/sleep_stages", report: @report %>
+  <% end %>
+
+  <%= render "comparisons/daily_values", report: @report %>
+<% end %>
+
+<nav class="other-comparisons" aria-label="Other comparisons">
+  <h2>Other comparisons</h2>
+  <ul>
+    <% Comparisons::Catalog::ENTRIES.each_value do |other| %>
+      <% next if other.key == entry.key %>
+      <li><%= link_to other.label, comparison_path(other.key, range: (@period.days unless @period.default?)) %></li>
+    <% end %>
+  </ul>
+</nav>
