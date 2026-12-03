@@ -109,7 +109,8 @@ module HealthData
     end
 
     def fingerprint(kind, identity)
-      parts = Array(identity).map { |v| v.respond_to?(:utc) ? v.utc.iso8601(3) : v.to_s }
+      # getutc, not utc: Time#utc converts the caller's object in place.
+      parts = Array(identity).map { |v| v.respond_to?(:getutc) ? v.getutc.iso8601(3) : v.to_s }
       Digest::SHA256.hexdigest([ @source, kind, *parts ].join("|"))
     end
   end
