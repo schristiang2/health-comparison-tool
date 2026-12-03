@@ -115,7 +115,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Commit updated screenshots
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         run: |
           git add docs/screenshots/*.png
           if git diff --cached --quiet; then
