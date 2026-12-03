@@ -1,4 +1,4 @@
-/* Base styles. The UI work extends this file. */
+/* Health Compare: calm, readable, no framework. */
 :root {
   --bg: #f7f7f5;
   --fg: #1d1d1b;
@@ -9,6 +9,11 @@
   --whoop: #c2410c;
   --apple-health: #be185d;
   --google-health: #1d4ed8;
+  --success: #2f6f4f;
+  --warning: #8a5a00;
+  --danger: #b42318;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgb(29 29 27 / 0.05);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -20,9 +25,201 @@ a { color: var(--accent); }
   display: flex; align-items: center; justify-content: space-between;
   padding: 0.75rem 1.5rem; border-bottom: 1px solid var(--line); background: var(--card);
 }
-.site-header nav { display: flex; gap: 1rem; }
-.brand { font-weight: 700; text-decoration: none; color: var(--fg); }
+.site-header nav { display: flex; gap: 0.25rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; text-decoration: none; color: var(--fg); }
 .container { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
 
 .flash { padding: 0.5rem 0.75rem; border-radius: 6px; background: #eef5f2; border: 1px solid #cfe3da; }
 .flash-alert { background: #fdf0ee; border-color: #f3cfc8; }
+
+/* ---- Layout ------------------------------------------------------------ */
+
+.brand-mark {
+  width: 0.9rem; height: 0.9rem; border-radius: 50%;
+  background: conic-gradient(var(--apple-health) 0 33%, var(--whoop) 0 66%, var(--google-health) 0);
+}
+.nav-link {
+  padding: 0.3rem 0.6rem; border-radius: 6px; color: var(--muted); text-decoration: none;
+}
+.nav-link:hover { color: var(--fg); background: var(--bg); }
+.nav-link[aria-current="page"] { color: var(--fg); background: var(--bg); font-weight: 600; }
+
+.site-footer { color: var(--muted); font-size: 0.85rem; padding-top: 0; }
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5rem; }
+h1 { font-size: 1.75rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.1rem; }
+h3 { font-size: 0.95rem; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; }
+code { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 0.05rem 0.3rem; }
+pre { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 0.6rem 0.75rem; overflow-x: auto; }
+pre code { border: 0; padding: 0; background: none; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.error-text { color: var(--danger); }
+.lede { color: var(--muted); margin: 0; max-width: 60ch; }
+.breadcrumb { margin: 0 0 0.25rem; font-size: 0.9rem; }
+.breadcrumb a { text-decoration: none; }
+
+.page-header {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 1rem; margin-bottom: 1.25rem;
+}
+
+/* ---- Range picker ------------------------------------------------------ */
+
+.range-picker {
+  display: inline-flex; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); padding: 2px;
+}
+.range-option {
+  padding: 0.3rem 0.75rem; border-radius: 6px; color: var(--muted);
+  text-decoration: none; font-size: 0.9rem; white-space: nowrap;
+}
+.range-option:hover { color: var(--fg); }
+.range-option[aria-current="true"] { background: var(--accent); color: #fff; }
+
+/* ---- Sources: colors and legend ---------------------------------------- */
+
+.source-apple-health { --source-color: var(--apple-health); }
+.source-whoop { --source-color: var(--whoop); }
+.source-google-health { --source-color: var(--google-health); }
+
+.source-tag { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.source-dot {
+  width: 0.65rem; height: 0.65rem; border-radius: 50%; flex: none;
+  background: var(--source-color, var(--muted));
+}
+.source-legend {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem;
+  list-style: none; margin: 0 0 1rem; padding: 0; font-size: 0.9rem; color: var(--muted);
+}
+
+/* ---- Cards ------------------------------------------------------------- */
+
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 1.1rem 1.25rem; margin-bottom: 1.25rem;
+}
+.card-grid, .source-grid {
+  display: grid; gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+.card-grid .card, .source-grid .card { margin-bottom: 0; }
+.card-header { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
+.card-header h2 { margin: 0; }
+.card-header h2 a { color: var(--fg); text-decoration: none; }
+.card-header h2 a:hover { color: var(--accent); }
+.card-header .unit { color: var(--muted); font-size: 0.85rem; }
+.card-footer { margin-top: 0.75rem; font-size: 0.9rem; }
+.card-footer a { text-decoration: none; }
+
+.metric-card { display: flex; flex-direction: column; }
+.metric-card .card-footer { margin-top: auto; padding-top: 0.75rem; }
+.card-empty { margin: 0.5rem 0 1rem; }
+
+.latest-values { margin: 0 0 0.75rem; display: grid; gap: 0.35rem; }
+.latest-value { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+.latest-value dt { font-size: 0.9rem; }
+.latest-value dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.latest-value dd .muted { font-size: 0.8rem; margin-left: 0.35rem; }
+
+/* ---- Charts ------------------------------------------------------------ */
+
+.chart { position: relative; height: 320px; }
+.chart-compact { height: 96px; }
+@media (max-width: 600px) { .chart { height: 240px; } .chart-compact { height: 80px; } }
+
+/* ---- Notes, empty states, callouts -------------------------------------- */
+
+.note {
+  border-left: 3px solid var(--accent); background: #eef3f1;
+  padding: 0.75rem 1rem; border-radius: 0 var(--radius) var(--radius) 0; margin-bottom: 1.25rem;
+}
+.note p { margin: 0; max-width: 75ch; }
+
+.callout {
+  background: #fdf6e7; border: 1px solid #f0dfb5; color: var(--warning);
+  border-radius: 6px; padding: 0.5rem 0.75rem;
+}
+
+.empty-state {
+  background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius);
+  padding: 2.5rem 1.5rem; text-align: center; margin-bottom: 1.25rem;
+}
+.empty-state p { max-width: 55ch; margin: 0.5rem auto; }
+.empty-state-actions {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;
+  list-style: none; padding: 0; margin: 1.25rem 0;
+}
+
+/* ---- Buttons ----------------------------------------------------------- */
+
+.button {
+  display: inline-block; padding: 0.45rem 0.9rem; border-radius: 6px;
+  border: 1px solid var(--accent); background: var(--accent); color: #fff;
+  font: inherit; font-size: 0.9rem; text-decoration: none; cursor: pointer;
+}
+.button:hover { filter: brightness(1.1); }
+.button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.button-secondary { background: var(--card); color: var(--fg); border-color: var(--line); }
+.button-secondary:hover { filter: none; border-color: var(--muted); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+.actions form { display: inline; margin: 0; }
+
+/* ---- Tables ------------------------------------------------------------ */
+
+.table-scroll { overflow-x: auto; }
+.table-scroll-tall { max-height: 32rem; overflow-y: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.data-table th, .data-table td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.data-table thead th {
+  position: sticky; top: 0; background: var(--card);
+  color: var(--muted); font-weight: 600; font-size: 0.8rem;
+}
+.data-table tbody th { font-weight: 500; }
+.data-table tbody tr:hover { background: #fafaf8; }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pair-summary { margin: 0.25rem 0 0; color: var(--muted); font-weight: 400; font-size: 0.85rem; }
+
+.other-comparisons ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; list-style: none; padding: 0; }
+
+/* ---- Sources page ------------------------------------------------------ */
+
+.badge {
+  display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 600; border: 1px solid transparent; white-space: nowrap;
+}
+.badge-connected, .badge-succeeded { color: var(--success); background: #e9f4ee; border-color: #cbe5d6; }
+.badge-needs-reauth, .badge-running, .badge-pending { color: var(--warning); background: #fdf6e7; border-color: #f0dfb5; }
+.badge-error, .badge-failed { color: var(--danger); background: #fdf0ee; border-color: #f3cfc8; }
+.badge-not-connected { color: var(--muted); background: var(--bg); border-color: var(--line); }
+
+.source-card { border-top: 3px solid var(--source-color, var(--line)); }
+.source-card-apple-health { --source-color: var(--apple-health); }
+.source-card-whoop { --source-color: var(--whoop); }
+.source-card-google-health { --source-color: var(--google-health); }
+
+.facts { margin: 0 0 0.75rem; display: grid; gap: 0.25rem; font-size: 0.9rem; }
+.facts > div { display: flex; gap: 0.5rem; }
+.facts dt { color: var(--muted); min-width: 7rem; }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.fact-error dd { color: var(--danger); }
+
+.howto { margin: 0.75rem 0; font-size: 0.9rem; }
+.howto summary { cursor: pointer; color: var(--accent); }
+
+.recent-runs { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 0.75rem; }
+.recent-runs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; font-size: 0.9rem; }
+
+@media (max-width: 600px) {
+  .container { padding: 1rem; }
+  .site-header { padding: 0.75rem 1rem; }
+  h1 { font-size: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}

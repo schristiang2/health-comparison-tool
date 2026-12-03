@@ -1,0 +1,22 @@
+<%# locals: (runs:) %>
+<section class="recent-runs">
+  <h3>Recent runs</h3>
+  <% if runs.empty? %>
+    <p class="muted small">Nothing yet.</p>
+  <% else %>
+    <ul>
+      <% runs.each do |run| %>
+        <li>
+          <%= import_run_status_badge(run) %>
+          <span><%= run.origin.humanize %></span>
+          <span class="muted"><%= time_ago_tag(run.created_at) %></span>
+          <% if run.succeeded? %>
+            <span class="muted small">· <%= import_run_counts(run) %></span>
+          <% elsif run.failed? && run.error_message.present? %>
+            <span class="error-text small">· <%= truncate(run.error_message, length: 80) %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

@@ -1,0 +1,39 @@
+<%# locals: (provider:, connection:, recent_runs:) %>
+<% paths = connection_paths(provider) %>
+<article class="card source-card source-card-<%= provider.dasherize %>" id="source-<%= provider %>">
+  <header class="card-header">
+    <h2><%= source_tag provider %></h2>
+    <%= connection_status_badge(connection) %>
+  </header>
+
+  <% if connection %>
+    <dl class="facts">
+      <div><dt>Last synced</dt><dd><%= time_ago_tag(connection.last_synced_at) %></dd></div>
+      <% if connection.last_error.present? %>
+        <div class="fact-error"><dt>Last error</dt><dd><%= connection.last_error %></dd></div>
+      <% end %>
+    </dl>
+
+    <% if connection.needs_reauth? %>
+      <p class="callout">Access has expired or was revoked. Reconnect to resume syncing.</p>
+    <% end %>
+
+    <div class="actions">
+      <% if connection.connected? %>
+        <%= button_to "Sync now", paths[:sync], method: :post, class: "button" %>
+      <% else %>
+        <%= link_to "Reconnect", paths[:connect], class: "button", data: { turbo: false } %>
+      <% end %>
+      <%= button_to "Disconnect", paths[:disconnect], method: :delete,
+            class: "button button-secondary",
+            form: { data: { turbo_confirm: "Disconnect #{HealthData.source_label(provider)}? Data already imported is kept." } } %>
+    </div>
+  <% else %>
+    <p class="muted">Not connected. You will be sent to <%= HealthData.source_label(provider) %> to approve read-only access.</p>
+    <div class="actions">
+      <%= link_to "Connect #{HealthData.source_label(provider)}", paths[:connect], class: "button", data: { turbo: false } %>
+    </div>
+  <% end %>
+
+  <%= render "connections/recent_runs", runs: recent_runs %>
+</article>

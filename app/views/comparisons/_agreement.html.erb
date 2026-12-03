@@ -1,0 +1,57 @@
+<%# locals: (report:) %>
+<% entry = report.entry %>
+<% pairs = report.agreement.pairs %>
+<section class="card" aria-labelledby="agreement-heading">
+  <h2 id="agreement-heading">How the sources agree</h2>
+
+  <% if pairs.empty? %>
+    <p class="muted">
+      <% if entry.multi_measure? %>
+        There is only one source per measure here, and SDNN and RMSSD are different statistics, so there is nothing to compare like for like.
+      <% else %>
+        Only one source has <%= report.label.downcase %> data in this range, so there is nothing to compare yet.
+      <% end %>
+    </p>
+  <% else %>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Pair</th>
+            <th scope="col" class="num">Shared days</th>
+            <th scope="col" class="num" title="Average of first minus second">Mean difference</th>
+            <th scope="col" class="num" title="Average size of the gap, ignoring direction">Mean absolute difference</th>
+            <th scope="col" class="num" title="Pearson correlation: do they rise and fall together?">Correlation (r)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% pairs.each do |pair| %>
+            <tr>
+              <th scope="row">
+                <%= source_tag pair.a.source, label: entry.series_label(pair.a) %>
+                <span class="muted">vs</span>
+                <%= source_tag pair.b.source, label: entry.series_label(pair.b) %>
+                <p class="pair-summary"><%= bias_sentence(pair, entry) %></p>
+              </th>
+              <td class="num"><%= pair.days %></td>
+              <td class="num"><%= format_metric_difference(pair.mean_difference, entry) %></td>
+              <td class="num"><%= format_metric_value(pair.mean_absolute_difference, entry) %></td>
+              <td class="num">
+                <%= format_correlation(pair.correlation) %>
+                <span class="muted small"><%= correlation_strength(pair.correlation) if pair.overlapping? %></span>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+
+  <p class="muted small">
+    Differences are the first source minus the second, on days both have a value.
+    Correlation needs at least <%= Comparisons::Agreement::MIN_DAYS_FOR_CORRELATION %> shared days.
+    <% if entry.multi_measure? %>
+      Apple Health's SDNN is not compared with RMSSD: they measure variability in different ways.
+    <% end %>
+  </p>
+</section>

@@ -1,0 +1,13 @@
+<%# locals: (title:, message: nil) %>
+<section class="empty-state">
+  <h2><%= title %></h2>
+  <% if message %><p><%= message %></p><% end %>
+  <ul class="empty-state-actions">
+    <li><%= link_to "Upload an Apple Health export", new_import_path, class: "button" %></li>
+    <li><%= link_to "Connect WHOOP or Fitbit", connections_path, class: "button button-secondary" %></li>
+  </ul>
+  <p class="muted">
+    Just exploring? Load 120 days of demo data from all three sources with
+    <code>bin/rails db:seed</code>.
+  </p>
+</section>

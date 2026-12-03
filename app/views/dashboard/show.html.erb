@@ -1,0 +1,25 @@
+<% content_for :title, "Dashboard · Health Compare" %>
+
+<header class="page-header">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="lede">The same body, measured three ways. Latest value per source, and how each metric moved over the last <%= @period.days %> days.</p>
+  </div>
+  <% if @any_data %>
+    <%= render "shared/range_picker", period: @period %>
+  <% end %>
+</header>
+
+<% if @any_data %>
+  <%= render "shared/source_legend" %>
+
+  <div class="card-grid">
+    <% @reports.each do |report| %>
+      <%= render "dashboard/metric_card", report: %>
+    <% end %>
+  </div>
+<% else %>
+  <%= render "shared/empty_state",
+        title: "No health data yet",
+        message: "Import an Apple Health export or connect WHOOP or Fitbit (Google Health) to start comparing." %>
+<% end %>

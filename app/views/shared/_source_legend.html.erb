@@ -1,0 +1,6 @@
+<%# locals: (sources: HealthData::SOURCES.keys) %>
+<ul class="source-legend" aria-label="Source colors">
+  <% sources.each do |source| %>
+    <li><%= source_tag source %></li>
+  <% end %>
+</ul>

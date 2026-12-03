@@ -1,0 +1,27 @@
+<%# locals: (report:) %>
+<% entry = report.entry %>
+<section class="card" aria-labelledby="daily-heading">
+  <h2 id="daily-heading"><%= entry.sleep? ? "Night by night" : "Day by day" %></h2>
+  <div class="table-scroll table-scroll-tall">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= entry.sleep? ? "Woke up" : "Day" %></th>
+          <% report.series.each do |series| %>
+            <th scope="col" class="num"><%= source_tag series.source, label: entry.series_label(series) %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% report.dates_with_data.each do |date| %>
+          <tr>
+            <th scope="row"><time datetime="<%= date.iso8601 %>"><%= date.strftime("%a %b %-d") %></time></th>
+            <% report.series.each do |series| %>
+              <td class="num"><%= format_metric_value(series[date], entry) %></td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>
