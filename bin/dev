@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+# Runs the web server and the Sidekiq worker together.
+if ! command -v foreman >/dev/null 2>&1; then
+  echo "Installing foreman..."
+  gem install foreman
+fi
+
+exec foreman start -f Procfile.dev "$@"

@@ -1,0 +1,17 @@
+# Recurring jobs loaded by sidekiq-cron when the Sidekiq server boots.
+# Each feature adds its own entry; the job classes live in app/jobs.
+
+apple_health_drop_folder:
+  cron: "*/5 * * * *"
+  class: "AppleHealth::DropFolderScanJob"
+  description: "Import any new export.xml / export.zip files in the drop folder"
+
+whoop_sync:
+  cron: "17 * * * *"
+  class: "Whoop::SyncJob"
+  description: "Pull new WHOOP recovery, sleep, cycles and workouts"
+
+google_health_sync:
+  cron: "23 * * * *"
+  class: "GoogleHealth::SyncJob"
+  description: "Pull new Google Health (Fitbit) data"

@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: RSpec
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      RAILS_ENV: test
+      CI: "true"
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Save the resolved Gemfile.lock
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gemfile-lock
+          path: Gemfile.lock
+          if-no-files-found: ignore
+      - name: Prepare database
+        run: bin/rails db:prepare
+      - name: Save the generated schema
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: schema
+          path: db/schema.rb
+          if-no-files-found: ignore
+      - name: Run specs
+        run: bundle exec rspec --format progress --format documentation --out tmp/rspec.txt
+      - name: Upload spec output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rspec-output
+          path: tmp/rspec.txt
+          if-no-files-found: ignore
+
+  lint:
+    name: RuboCop and Brakeman
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: RuboCop
+        run: bundle exec rubocop --format github
+      - name: Brakeman
+        run: bundle exec brakeman --no-pager --quiet --no-exit-on-warn --format text

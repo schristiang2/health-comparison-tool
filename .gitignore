@@ -1,0 +1,20 @@
+/.bundle
+/log/*
+!/log/.keep
+/tmp/*
+!/tmp/.keep
+/storage/*
+!/storage/.keep
+!/storage/imports/
+/storage/imports/**/*
+!/storage/imports/apple_health/.keep
+/public/assets
+/config/master.key
+/coverage
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Private notes: kept out of the public repo
+/PRIVATE_GUIDE.md

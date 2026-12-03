@@ -1,0 +1,19 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV.fetch("PGHOST", "localhost") %>
+  username: <%= ENV.fetch("PGUSER", "postgres") %>
+  password: <%= ENV.fetch("PGPASSWORD", "postgres") %>
+
+development:
+  <<: *default
+  database: health_compare_development
+
+test:
+  <<: *default
+  database: health_compare_test
+
+production:
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>

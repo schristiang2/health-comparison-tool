@@ -1,0 +1,28 @@
+/* Base styles. The UI work extends this file. */
+:root {
+  --bg: #f7f7f5;
+  --fg: #1d1d1b;
+  --muted: #6b6b66;
+  --line: #e2e2dc;
+  --card: #ffffff;
+  --accent: #2f5d50;
+  --whoop: #c2410c;
+  --apple-health: #be185d;
+  --google-health: #1d4ed8;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.5; }
+a { color: var(--accent); }
+
+.site-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.75rem 1.5rem; border-bottom: 1px solid var(--line); background: var(--card);
+}
+.site-header nav { display: flex; gap: 1rem; }
+.brand { font-weight: 700; text-decoration: none; color: var(--fg); }
+.container { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+
+.flash { padding: 0.5rem 0.75rem; border-radius: 6px; background: #eef5f2; border: 1px solid #cfe3da; }
+.flash-alert { background: #fdf0ee; border-color: #f3cfc8; }
