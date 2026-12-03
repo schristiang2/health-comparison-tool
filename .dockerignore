@@ -1,0 +1,13 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+log/*
+tmp/*
+storage/*
+spec
+coverage
+node_modules
+PRIVATE_GUIDE.md
+.DS_Store
