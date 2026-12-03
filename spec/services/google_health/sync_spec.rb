@@ -3,7 +3,7 @@ require "rails_helper"
 RSpec.describe GoogleHealth::Sync do
   let(:now) { Time.zone.local(2026, 12, 1, 12, 0) }
   let(:connection) { create_google_health_connection(last_synced_at: now - 1.day) }
-  let(:client) { GoogleHealth::Client.new(connection, oauth: google_health_oauth, sleeper: ->(_) {}) }
+  let(:client) { GoogleHealth::Client.new(connection, oauth: google_health_oauth, sleeper: ->(_) { }) }
 
   def sync = described_class.call(connection, client:, now:)
 
