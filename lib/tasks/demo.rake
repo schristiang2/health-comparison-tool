@@ -8,7 +8,7 @@ namespace :demo do
       [ model.name, model.where("metadata @> ?", { demo: true }.to_json).delete_all ]
     end
     ImportRun.where("filename LIKE ? OR error_message LIKE ?", "%(demo)", "Demo:%").delete_all
-    Connection.where(provider: "whoop", external_user_id: "demo-user").delete_all
+    Connection.where(provider: %w[whoop google_health], external_user_id: "demo-user").delete_all
 
     puts counts.map { |model, count| "#{model}: #{count} removed" }.join("\n")
   end
