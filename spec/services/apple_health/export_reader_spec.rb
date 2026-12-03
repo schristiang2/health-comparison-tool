@@ -84,7 +84,7 @@ RSpec.describe AppleHealth::ExportReader do
 
   describe ".parse_time" do
     it "parses Apple's timestamp format and returns nil for anything else" do
-      expect(described_class.parse_time("2026-11-08 07:12:03 -0500")).to eq(Time.utc(2026, 11, 1, 12, 12, 3))
+      expect(described_class.parse_time("2026-11-08 07:12:03 -0500")).to eq(Time.utc(2026, 11, 8, 12, 12, 3))
       expect(described_class.parse_time("yesterday")).to be_nil
       expect(described_class.parse_time(nil)).to be_nil
     end
